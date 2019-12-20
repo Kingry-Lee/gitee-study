@@ -3,7 +3,6 @@ package com.vp.org.util;
 import com.alibaba.druid.pool.DruidDataSourceFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import javax.sql.DataSource;
 import java.io.InputStream;
 import java.util.Properties;
 
