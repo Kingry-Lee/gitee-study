@@ -2,7 +2,7 @@ package com.vp.org.pojo;
 
 public class AdminInfo {
 
-  private long id;
+  private int id;
   private String admin;
   private String password;
   private String department;
@@ -14,11 +14,11 @@ public class AdminInfo {
   private String qq;
 
 
-  public long getId() {
+  public int getId() {
     return id;
   }
 
-  public void setId(long id) {
+  public void setId(int id) {
     this.id = id;
   }
 
