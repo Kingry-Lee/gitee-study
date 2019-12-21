@@ -21,7 +21,7 @@ public class BookInfo {
   private String isbn;
   private String grade;
   private int integral;
-  private String merchantName;
+  private String admin;
   private String uploadTime;
   private String bigImg;
   private int exchange;
@@ -198,12 +198,12 @@ public class BookInfo {
   }
 
 
-  public String getMerchantName() {
-    return merchantName;
+  public String getAdmin() {
+    return admin;
   }
 
-  public void setMerchantName(String merchantName) {
-    this.merchantName = merchantName;
+  public void setAdmin(String admin) {
+    this.admin = admin;
   }
 
 
@@ -233,4 +233,32 @@ public class BookInfo {
     this.exchange = exchange;
   }
 
+  @Override
+  public String toString() {
+    return "BookInfo{" +
+            "id=" + id +
+            ", productNum='" + productNum + '\'' +
+            ", name='" + name + '\'' +
+            ", price=" + price +
+            ", discountPrice=" + discountPrice +
+            ", img='" + img + '\'' +
+            ", details='" + details + '\'' +
+            ", discount=" + discount +
+            ", status='" + status + '\'' +
+            ", type='" + type + '\'' +
+            ", deadline='" + deadline + '\'' +
+            ", fitSpecialty='" + fitSpecialty + '\'' +
+            ", fitGrade='" + fitGrade + '\'' +
+            ", author='" + author + '\'' +
+            ", publishHouse='" + publishHouse + '\'' +
+            ", publishDate='" + publishDate + '\'' +
+            ", isbn='" + isbn + '\'' +
+            ", grade='" + grade + '\'' +
+            ", integral=" + integral +
+            ", admin='" + admin + '\'' +
+            ", uploadTime='" + uploadTime + '\'' +
+            ", bigImg='" + bigImg + '\'' +
+            ", exchange=" + exchange +
+            '}';
+  }
 }

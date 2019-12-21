@@ -1,8 +1,8 @@
 package com.vp.org.pojo;
 
 public class AdminInfo {
-
-  private long id;
+  
+  private int id;
   private String admin;
   private String password;
   private String department;
@@ -14,11 +14,11 @@ public class AdminInfo {
   private String qq;
 
 
-  public long getId() {
+  public int getId() {
     return id;
   }
 
-  public void setId(long id) {
+  public void setId(int id) {
     this.id = id;
   }
 
@@ -103,4 +103,19 @@ public class AdminInfo {
     this.qq = qq;
   }
 
+  @Override
+  public String toString() {
+    return "AdminInfo{" +
+            "id=" + id +
+            ", admin='" + admin + '\'' +
+            ", password='" + password + '\'' +
+            ", department='" + department + '\'' +
+            ", name='" + name + '\'' +
+            ", organization='" + organization + '\'' +
+            ", address='" + address + '\'' +
+            ", phone='" + phone + '\'' +
+            ", email='" + email + '\'' +
+            ", qq='" + qq + '\'' +
+            '}';
+  }
 }
