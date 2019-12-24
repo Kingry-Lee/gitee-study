@@ -1,0 +1,30 @@
+package com.vp.org.service.impl;
+
+import com.vp.org.dao.impl.BookDaoImpl;
+import com.vp.org.pojo.BookInfo;
+import com.vp.org.service.BookService;
+
+import java.util.List;
+
+public class BookServiceImpl extends BookDaoImpl implements BookService {
+
+    @Override
+    public List<BookInfo> findByHot() {
+        return queryByHot();
+    }
+
+    @Override
+    public List<BookInfo> findByCondition(BookInfo info) {
+        return queryByCondition(info);
+    }
+
+    @Override
+    public List<BookInfo> findByDiscount() {
+        return queryByDiscount();
+    }
+
+    @Override
+    public BookInfo findById(int id) {
+        return queryById(id);
+    }
+}

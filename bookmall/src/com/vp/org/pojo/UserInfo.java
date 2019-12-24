@@ -233,4 +233,33 @@ public class UserInfo {
     this.gender = gender;
   }
 
+
+  @Override
+  public String toString() {
+    return "UserInfo{" +
+            "userId=" + userId +
+            ", nickname='" + nickname + '\'' +
+            ", password='" + password + '\'' +
+            ", phone='" + phone + '\'' +
+            ", qq='" + qq + '\'' +
+            ", username='" + username + '\'' +
+            ", address='" + address + '\'' +
+            ", city='" + city + '\'' +
+            ", district='" + district + '\'' +
+            ", classname='" + classname + '\'' +
+            ", grade='" + grade + '\'' +
+            ", familyPhone='" + familyPhone + '\'' +
+            ", postcode='" + postcode + '\'' +
+            ", province='" + province + '\'' +
+            ", type='" + type + '\'' +
+            ", school='" + school + '\'' +
+            ", integral=" + integral +
+            ", picture='" + picture + '\'' +
+            ", email='" + email + '\'' +
+            ", hobby='" + hobby + '\'' +
+            ", introduce='" + introduce + '\'' +
+            ", birthday='" + birthday + '\'' +
+            ", gender='" + gender + '\'' +
+            '}';
+  }
 }

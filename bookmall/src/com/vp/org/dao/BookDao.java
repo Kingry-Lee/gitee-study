@@ -1,0 +1,20 @@
+package com.vp.org.dao;
+
+import com.vp.org.pojo.BookInfo;
+
+import java.util.List;
+
+public interface BookDao {
+
+    // 查询热门书籍前10
+    List<BookInfo> queryByHot();
+
+    // 按条件查询
+    List<BookInfo> queryByCondition(BookInfo info);
+
+    // 查询打折后10本最低价的书
+    List<BookInfo> queryByDiscount();
+
+    // 通过id查询单个书
+    BookInfo queryById(int id);
+}
