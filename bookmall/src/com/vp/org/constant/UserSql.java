@@ -12,6 +12,6 @@ public interface UserSql {
     String CHECK_USER = "SELECT USER_ID FROM USER_INFO WHERE PHONE = ? AND PASSWORD = ?";
 
     // 用户登入
-    String Login_USER = "SELECT * FROM USER_INFO WHERE PHONE = ? AND PASSWORD = ?";
+    String Login_USER = "SELECT USER_ID, NICKNAME, PICTURE FROM USER_INFO WHERE PHONE = ? AND PASSWORD = ?";
 
 }

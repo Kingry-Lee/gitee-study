@@ -11,10 +11,13 @@ import java.util.Map;
 
 public class BaseServlet extends HttpServlet {
 
-    protected Map<String, String> map = new HashMap<>();
+    protected Map<String, String> map;
 
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) {
+        // 初始化 map 集合
+        map = new HashMap<>();
+
         try {
             req.setCharacterEncoding("utf-8");
         } catch (UnsupportedEncodingException e) {
@@ -23,6 +26,7 @@ public class BaseServlet extends HttpServlet {
 
         Enumeration<String> names = req.getParameterNames();
 
+        // 除了 method 参数以为的参数都封装到 map 集合里
         String name;
         while (names.hasMoreElements()){
             name = names.nextElement();

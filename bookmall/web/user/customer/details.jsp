@@ -8,6 +8,7 @@
   Time: 17:04
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <html>
 <head>
     <title>详情页</title>
@@ -28,7 +29,27 @@
             $('.category_ho').hide();
         });
     });
+
+    // 判断购物车是否添加成功
+    if ("${param.ok}" != "")
+        if (+"${param.ok}" == 1) {
+            alert("添加成功~");
+
+        } else if (+"${param.ok}" == 0) {
+            alert("添加失败！")
+        }
+
 </script>
+
+<%--加入购物车的表单信息--%>
+<form action="${pageContext.request.contextPath}/book?method=cart" id="form5" method="post">
+    <input type="hidden" name="userId" value="${sessionScope.user.userId}">
+    <input type="hidden" name="bookId" value="${sessionScope.book.id}">
+    <input type="hidden" name="bookImg" value="${sessionScope.book.img}">
+    <input type="hidden" name="bookPrice" value="${sessionScope.book.price * sessionScope.book.discount}">
+    <input type="hidden" name="bookName" value="${sessionScope.book.name}">
+    <input type="hidden" name="bookCount" id="hi-c">
+</form>
 <!--top begin -->
 <div class="header">
 
@@ -52,7 +73,7 @@
             <div class="header_1_r">
                 <ul>
                     <li><a href="">我的订单</a></li>
-                    <li><a href="">购物车<span class="red">0</span>件</a></li>
+                    <li><a href="buy.jsp" target="_blank">购物车<span id="carts" class="red">${sessionScope.cart.size()}</span>件</a></li>
                     <li><a href="">帮助中心</a></li>
                 </ul>
             </div>
@@ -174,7 +195,7 @@
         <div class="xq_book">
             <div class="books">
                 <%--suppress HtmlUnknownAttribute --%>
-                <div id="preview" class="spec-preview"> <span class="jqzoom"><img jqimg="../../upload/${sessionScope.book.img}" src="../../upload/${sessionScope.book.img}" width="300"  alt=""/></span> </div>
+                <div id="preview" class="spec-preview"> <span class="jqzoom"><img jqimg="../../upload/${sessionScope.book.img}" src="../../upload/${sessionScope.book.img}" width="350" alt=""/></span> </div>
                 <!--缩图开始-->
                 <div class="spec-scroll"> <a class="prev"></a> <a class="next"></a>
                     <div class="items">
@@ -220,15 +241,15 @@
                         <dt>购买数量</dt>
                         <dd>
                             <div class="wrap-input">
-                                <a onclick="" href="" class="btn-reduce">减少数量</a>
-                                <a onclick="" href="" class="btn-add">增加数量</a>
-                                <input onkeyup="" value="1" id="buy-num" class="text">
+                                <a onclick="decC()" class="btn-reduce">减少数量</a>
+                                <a onclick="addC()" class="btn-add">增加数量</a>
+                                <input value="1" id="buy-num" class="text">
                             </div>
                         </dd>
                     </dl>
                     <dl>
                         <dt>库&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;存</dt>
-                        <dd><span class="red">1234</span>件</dd>
+                        <dd><span class="red">n</span>件</dd>
                     </dl>
                     <dl>
                         <dt>运&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;费</dt>
@@ -241,28 +262,20 @@
                     <div class="dapei_r">
                         <ul>
                             <li>
-                                <div class="dapei_rli1"><a href="" target="_blank" ><img src="../../assets/img/customer/xq_03.jpg" width="72" height="86" /></a></div>
-                                <div class="dapei_rli2"><a href="" target="_blank" >5全国职称英语资料</a></div>
-                                <div class="dapei_rli3"><input name="checkbox1" type="checkbox" value="" class="check1"/>￥38.04</div>
+                                <%--<div class="dapei_rli1"><a href="" target="_blank" ><img src="../../assets/img/customer/xq_03.jpg" width="72" height="86" /></a></div>
+                                <div class="dapei_rli2"><a href="" target="_blank" >英语资料</a></div>
+                                <div class="dapei_rli3"><input name="checkbox1" type="checkbox" value="" class="check1"/>￥38.04</div>--%>
                             </li>
-                            <li>
-                                <div class="dapei_rli1"><a href="" target="_blank" ><img src="../../assets/img/customer/xq_03.jpg" width="72" height="86" /></a></div>
-                                <div class="dapei_rli2"><a href="" target="_blank" >5全国职称英语资料</a></div>
-                                <div class="dapei_rli3"><input name="checkbox1" type="checkbox" value="" class="check1"/>￥38.04</div>
-                            </li>
-                            <li>
-                                <div class="dapei_rli1"><a href="" target="_blank" ><img src="../../assets/img/customer/xq_03.jpg" width="72" height="86" /></a></div>
-                                <div class="dapei_rli2"><a href="" target="_blank" >5全国职称英语资料</a></div>
-                                <div class="dapei_rli3"><input name="checkbox1" type="checkbox" value="" class="check1"/>￥38.04</div>
-                            </li>
+
                         </ul>
                     </div>
                 </div>
                 <!--dapei end -->
                 <div class="book_but">
                     <div class="book_but1"><a href="">立即购买</a></div>
-                    <div class="book_but2"><a href=""><i></i>加入购物车</a></div>
+                    <div class="book_but2"><a href="javascript:void(0)" onclick="tj()"><i></i>加入购物车</a></div>
                 </div>
+
             </div>
             <!-- xinxi end -->
 
@@ -298,361 +311,32 @@
             <div class="evaluate_2">
                 <span class="more"><a href="">查看全部评论>></a></span>
                 <ul class="tabbtn_3" id="normaltab_3">
-                    <li class="current"><a href="">全部(1236)</a></li>
-                    <li><a href="">好评(1236)</a></li>
-                    <li><a href="">中评(0)</a></li>
-                    <li><a href="">差评(0)</a></li>
-                    <li><a href="">追评(0)</a></li>
+                    <li class="current"><a href="">评论(${sessionScope.remarks.size()})</a></li>
 
                 </ul><!--tabbtn end-->
                 <div class="tabcon_3" id="normalcon_3">
                     <div class="sublist_3">
                         <ul style="padding-bottom:20px;">
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
+                            <c:forEach var="remark" items="${sessionScope.remarks}">
+
+                                <li>
+                                    <div class="people_pic">
+                                        <img src="../../upload/${remark["PICTURE"]}">
+                                        <p>${remark["NICKNAME"]}</p>
+                                    </div>
+                                    <div class="pl_txt">
+                                        <div class="pl_txt_1"><img src="../../assets/img/customer/star${remark["RANK"]}.png" width="68" height="13" /></div>
+                                        <div class="pl_txt_2">
+                                            <p>心得：<b>${remark["CONTENT"]}</b></p>
+                                            <p style="text-indent:3em;">${remark["REMARK"]}</p>
+                                            <p style="text-indent:3em;">购买日期：${remark["BUY"]}</p>
+
+                                        </div>
 
                                     </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
+                                </li>
+                            </c:forEach>
                         </ul>
-                    </div><!--tabcon end-->
-                    <div class="sublist_3">
-
-                        <ul style="padding-bottom:20px;">
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                        </ul>
-
-                    </div><!--tabcon end-->
-                    <div class="sublist_3">
-
-                        <ul style="padding-bottom:20px;">
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                        </ul>
-
-                    </div><!--tabcon end-->
-                    <div class="sublist_3">
-
-                        <ul style="padding-bottom:20px;">
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                        </ul>
-
-                    </div><!--tabcon end-->
-                    <div class="sublist_3">
-
-                        <ul style="padding-bottom:20px;">
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                            <li>
-                                <div class="people_pic">
-                                    <img src="../../assets/img/customer/xq_pep.jpg">
-                                    <p>sfdsas我的世界g</p>
-                                </div>
-                                <div class="pl_txt">
-                                    <div class="pl_txt_1"><img src="../../assets/img/customer/star5.jpg" width="68" height="13" /></div>
-                                    <div class="pl_txt_2">
-                                        <p>心得：<b>很喜欢，很实用,以后就这家了</b></p>
-                                        <p style="text-indent:3em;">2014-2-15 &nbsp;10:12:10</p>
-                                        <p style="text-indent:3em;">购买日期：2014-2-10 &nbsp;11:10:10</p>
-
-                                    </div>
-
-                                </div>
-                            </li>
-                        </ul>
-
                     </div><!--tabcon end-->
 
                 </div><!--tabbox end-->
@@ -682,46 +366,20 @@
             <div class="hot_books_t">热销排行</div>
             <div class="hot_books_b">
                 <ul>
-                    <li>
-                        <div class="p-img"><a href="" title="" target="_blank"><img src="../../assets/img/customer/xq_pic.jpg" width="100" height="100" /></a></div>
-                        <div class="p-name"><a href="" title="" target="_blank">普鲁士勒绘本典藏（套装共6册）</a></div>
-                        <div class="p-price">
-                            <strong>￥25.6</strong>
-                            <span class="zhe">[7.5折]</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="p-img"><a href="" title="" target="_blank"><img src="../../assets/img/customer/xq_pic.jpg" width="100" height="100" /></a></div>
-                        <div class="p-name"><a href="" title="" target="_blank">普鲁士勒绘本典藏（套装共6册）</a></div>
-                        <div class="p-price">
-                            <strong>￥25.6</strong>
-                            <span class="zhe">[7.5折]</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="p-img"><a href="" title="" target="_blank"><img src="../../assets/img/customer/xq_pic.jpg" width="100" height="100" /></a></div>
-                        <div class="p-name"><a href="" title="" target="_blank">普鲁士勒绘本典藏（套装共6册）</a></div>
-                        <div class="p-price">
-                            <strong>￥25.6</strong>
-                            <span class="zhe">[7.5折]</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="p-img"><a href="" title="" target="_blank"><img src="../../assets/img/customer/xq_pic.jpg" width="100" height="100" /></a></div>
-                        <div class="p-name"><a href="" title="" target="_blank">普鲁士勒绘本典藏（套装共6册）</a></div>
-                        <div class="p-price">
-                            <strong>￥25.6</strong>
-                            <span class="zhe">[7.5折]</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="p-img"><a href="" title="" target="_blank"><img src="../../assets/img/customer/xq_pic.jpg" width="100" height="100" /></a></div>
-                        <div class="p-name"><a href="" title="" target="_blank">普鲁士勒绘本典藏（套装共6册）</a></div>
-                        <div class="p-price">
-                            <strong>￥25.6</strong>
-                            <span class="zhe">[7.5折]</span>
-                        </div>
-                    </li>
+                    <c:forEach var="book" items="${sessionScope.hot}" varStatus="v">
+                        <c:if test="${v.count < 5}">
+                        <li>
+                            <div class="p-img"><a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
+                                <img src="${pageContext.request.contextPath}/upload/${book.img}" width="100" height="100" /></a></div>
+                            <div class="p-name">${book.name}</div>
+                            <div class="p-price">
+                                <strong>￥${book.price}</strong>
+                                <span class="zhe">${book.discount}</span>
+                            </div>
+                        </li>
+                        </c:if>
+                    </c:forEach>
+
                 </ul>
             </div>
         </div>
@@ -731,30 +389,19 @@
             <div class="hot_books_t">购买本书的还买了</div>
             <div class="hot_books_b">
                 <ul>
-                    <li>
-                        <div class="p-img"><a href="" title="" target="_blank"><img src="../../assets/img/customer/xq_pic.jpg" width="100" height="100" /></a></div>
-                        <div class="p-name"><a href="" title="" target="_blank">普鲁士勒绘本典藏（套装共6册）</a></div>
-                        <div class="p-price">
-                            <strong>￥25.6</strong>
-                            <span class="zhe">[7.5折]</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="p-img"><a href="" title="" target="_blank"><img src="../../assets/img/customer/xq_pic.jpg" width="100" height="100" /></a></div>
-                        <div class="p-name"><a href="" title="" target="_blank">普鲁士勒绘本典藏（套装共6册）</a></div>
-                        <div class="p-price">
-                            <strong>￥25.6</strong>
-                            <span class="zhe">[7.5折]</span>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="p-img"><a href="" title="" target="_blank"><img src="../../assets/img/customer/xq_pic.jpg" width="100" height="100" /></a></div>
-                        <div class="p-name"><a href="" title="" target="_blank">普鲁士勒绘本典藏（套装共6册）</a></div>
-                        <div class="p-price">
-                            <strong>￥25.6</strong>
-                            <span class="zhe">[7.5折]</span>
-                        </div>
-                    </li>
+                    <c:forEach var="book" items="${sessionScope.hot}" varStatus="v">
+                        <c:if test="${v.count >= 5}">
+                            <li>
+                                <div class="p-img"><a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
+                                    <img src="${pageContext.request.contextPath}/upload/${book.img}" width="100" height="100" /></a></div>
+                                <div class="p-name">${book.name}</div>
+                                <div class="p-price">
+                                    <strong>￥${book.price}</strong>
+                                    <span class="zhe">${book.discount}</span>
+                                </div>
+                            </li>
+                        </c:if>
+                    </c:forEach>
 
                 </ul>
             </div>
@@ -845,6 +492,32 @@
 
 </div>
 <!--footer end -->
+<script>
+
+    // 增加购买商品数量
+    function addC() {
+        var n = document.getElementById("buy-num");
+        n.value = +n.value + 1;
+
+    }
+
+    // 减少购买商品数量
+    function decC() {
+        var n = document.getElementById("buy-num");
+        // 最低1件
+        if (+n.value > 1) n.value = +n.value - 1;
+
+    }
+
+    // 提交隐藏表单
+    function tj() {
+        var n = document.getElementById("buy-num");
+        document.getElementById("hi-c").value = +n.value;
+        var f = document.getElementById("form5");
+        f.submit();
+    }
+
+</script>
 
 </body>
 </html>

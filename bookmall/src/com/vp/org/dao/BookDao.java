@@ -3,6 +3,7 @@ package com.vp.org.dao;
 import com.vp.org.pojo.BookInfo;
 
 import java.util.List;
+import java.util.Map;
 
 public interface BookDao {
 
@@ -17,4 +18,8 @@ public interface BookDao {
 
     // 通过id查询单个书
     BookInfo queryById(int id);
+
+    // 用过id查询此书所有评论
+    List<Map<String, Object>> queryRemarkById(int id);
+
 }

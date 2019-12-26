@@ -7,6 +7,7 @@ import com.vp.org.util.JdbcUtil;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 
 import java.util.List;
+import java.util.Map;
 
 public class BookDaoImpl extends JdbcUtil implements BookDao, BookSql {
 
@@ -30,4 +31,10 @@ public class BookDaoImpl extends JdbcUtil implements BookDao, BookSql {
     public BookInfo queryById(int id) {
         return template.queryForObject(QUERY_BY_ID, new BeanPropertyRowMapper<>(BookInfo.class), id);
     }
+
+    @Override
+    public List<Map<String, Object>> queryRemarkById(int id) {
+        return template.queryForList(QUERY_REMARK_BY_ID, id);
+    }
+
 }

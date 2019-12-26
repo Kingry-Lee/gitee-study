@@ -387,9 +387,9 @@ position: relative;width:177px; display:block; cursor:pointer;float:left;}
 #J_leftBar  input {margin-right: 8px;position: relative;top: 2px;}
 #F_selectAll_2{margin-right: 10px;}
 .mr15 {margin-right: 15px;color: #1a66b3;}
-.buy_one_bright{float: right;width:278px;}
-.buy_one_bright p {padding-right: 15px;position: relative;height: 28px;}
-.buy_one_bright .cartsum {width: 200px;text-align: right;padding-right: 10px;display: inline-block;}
+.buy_one_bright{float: right;width:500px;}
+.buy_one_bright p {padding-right: 47px;position: relative;height: 28px;}
+.buy_one_bright .cartsum {width: 200px;text-align: right;padding-right: 50px;display: inline-block;}
 .cartsum {text-align: right;}
 .subtotal .price {font-size: 18px;font-weight: bold;color: #c30;display: inline-block;font-family: Arial;}
  .subtotal{border-top: 1px solid #deddd6;padding: 8px 15px 8px 0;margin-top: 8px;position: relative;clear: both;height: 28px;}

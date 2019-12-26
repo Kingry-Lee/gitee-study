@@ -22,7 +22,7 @@ public class UserServlet extends BaseServlet {
 
     private BookService bookService = new BookServiceImpl();
 
-    private UserInfo user = new UserInfo();
+    private UserInfo user;
 
     private String str;
 
@@ -41,6 +41,7 @@ public class UserServlet extends BaseServlet {
 
     @SuppressWarnings("unused")
     void initForm(HttpServletRequest req, HttpServletResponse resp) {
+        user = new UserInfo();
 
         try {
             BeanUtils.populate(user, map);

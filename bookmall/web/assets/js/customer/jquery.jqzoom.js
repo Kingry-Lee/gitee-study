@@ -43,7 +43,7 @@
 
 		    if($("div.zoomdiv").get().length == 0){
 
-		    $(this).after("<div class='zoomdiv'><img class='bigimg' src='"+bigimage+"'/></div>");
+		    $(this).after("<div class='zoomdiv'><img class='bigimg' src='"+bigimage+"' width='600' height='600'/></div>");
 
 
 		    $(this).append("<div class='jqZoomPup'>&nbsp;</div>");
@@ -95,9 +95,13 @@
                    /*$("div.jqZoomPup").hide();*/
 
 
-				    var bigwidth = $(".bigimg").get(0).offsetWidth;
+				    /*var bigwidth = $(".bigimg").get(0).offsetWidth;
 
-				    var bigheight = $(".bigimg").get(0).offsetHeight;
+				    var bigheight = $(".bigimg").get(0).offsetHeight;*/
+
+				   var bigwidth = 600;
+
+				   var bigheight = 600;
 
 				    var scaley ='x';
 

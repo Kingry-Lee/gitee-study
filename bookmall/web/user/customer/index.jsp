@@ -38,7 +38,7 @@
             <div class="header_1_r">
                 <ul>
                     <li><a href="">我的订单</a></li>
-                    <li><a href="">购物车<span class="red">0</span>件</a></li>
+                    <li><a href="buy.jsp" target="_blank">购物车<span class="red">${sessionScope.cart.size()}</span>件</a></li>
                     <li><a href="">帮助中心</a></li>
                 </ul>
             </div>
@@ -156,41 +156,17 @@
                 <div class="hotsell_t">热销排行榜</div>
                 <div class="hotsell_b">
                     <ul>
+                        <c:forEach var="book" items="${sessionScope.hot}" varStatus="v">
                         <li>
-                            <div class="dis_pi"><a href="" target="_blank"><img src="../../assets/img/customer/book4.jpg" width="70" height="82"  alt="" title=""/></a> <span class="pic_r"><em>火车头</em> <i>￥23.80</i> <del>￥39.00 </del> </span> </div>
-                            <p><a href="" target="_blank">新概念英语三培养技能</a></p>
-                            <div class="num lbg">1</div>
+                            <div class="dis_pi">
+                                <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
+                                <img src="${pageContext.request.contextPath}/upload/${book.img}" width="70" height="82"  alt="" title=""/></a>
+                                <span class="pic_r"><em>${book.name}</em> <i>￥${book.price}</i> <del>￥${book.price} </del> </span> </div>
+                            <p><a href="" target="_blank">${book.name}</a></p>
+                            <div class="num lbg">${v.count}</div>
                         </li>
-                        <li>
-                            <div class="dis_pi"><a href="" target="_blank"><img src="../../assets/img/customer/book4.jpg" width="70" height="82" alt="" title=""/></a> <span class="pic_r"><em>火车头</em> <i>￥23.80</i> <del>￥39.00 </del> </span> </div>
-                            <p><a href="" target="_blank">新概念英语三培养技能</a></p>
-                            <div class="num lbg">2</div>
-                        </li>
-                        <li>
-                            <div class="dis_pi"><a href="" target="_blank"><img src="../../assets/img/customer/book4.jpg" width="70" height="82" alt="" title=""/></a> <span class="pic_r"><em>火车头</em> <i>￥23.80</i> <del>￥39.00 </del> </span> </div>
-                            <p><a href="" target="_blank">新概念英语三培养技能</a></p>
-                            <div class="num lbg">3</div>
-                        </li>
-                        <li>
-                            <div class="dis_pi"><a href="" target="_blank"><img src="../../assets/img/customer/book4.jpg" width="70" height="82" alt="" title=""/></a> <span class="pic_r"><em>火车头</em> <i>￥23.80</i> <del>￥39.00 </del> </span> </div>
-                            <p><a href="" target="_blank">新概念英语三培养技能</a></p>
-                            <div class="num">4</div>
-                        </li>
-                        <li>
-                            <div class="dis_pi"><a href="" target="_blank"><img src="../../assets/img/customer/book4.jpg" width="70" height="82" alt="" title=""/></a> <span class="pic_r"><em>火车头</em> <i>￥23.80</i> <del>￥39.00 </del> </span> </div>
-                            <p><a href="" target="_blank">新概念英语三培养技能</a></p>
-                            <div class="num">5</div>
-                        </li>
-                        <li>
-                            <div class="dis_pi"><a href="" target="_blank"><img src="../../assets/img/customer/book4.jpg" width="70" height="82" alt="" title=""/></a> <span class="pic_r"><em>火车头</em> <i>￥23.80</i> <del>￥39.00 </del> </span> </div>
-                            <p><a href="" target="_blank">新概念英语三培养技能</a></p>
-                            <div class="num">6</div>
-                        </li>
-                        <li>
-                            <div class="dis_pi"><a href="" target="_blank"><img src="../../assets/img/customer/book4.jpg" width="70" height="82" alt="" title=""/></a> <span class="pic_r"><em>火车头</em> <i>￥23.80</i> <del>￥39.00 </del> </span> </div>
-                            <p><a href="" target="_blank">新概念英语三培养技能</a></p>
-                            <div class="num">7</div>
-                        </li>
+                        </c:forEach>
+
                     </ul>
                 </div>
             </div>
@@ -281,7 +257,7 @@
                         <%--suppress ELValidationInJSP --%>
                         <c:forEach var="book" items="${sessionScope.condition}" varStatus="v">
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 != 0}">
+                            <c:if test="${v.count % 5 != 0}">
                             <li>
                                 <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                     <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -292,7 +268,7 @@
                             </li>
                             </c:if>
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 == 0}">
+                            <c:if test="${v.count % 5 == 0}">
                                 <li class="last">
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -309,7 +285,7 @@
                         <%--suppress ELValidationInJSP --%>
                         <c:forEach var="book" items="${sessionScope.condition2}" varStatus="v">
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 != 0}">
+                            <c:if test="${v.count % 5 != 0}">
                                 <li>
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -319,7 +295,7 @@
                                 </li>
                             </c:if>
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 == 0}">
+                            <c:if test="${v.count % 5 == 0}">
                                 <li class="last">
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -336,7 +312,7 @@
                         <%--suppress ELValidationInJSP --%>
                         <c:forEach var="book" items="${sessionScope.condition3}" varStatus="v">
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 != 0}">
+                            <c:if test="${v.count % 5 != 0}">
                                 <li>
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -346,7 +322,7 @@
                                 </li>
                             </c:if>
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 == 0}">
+                            <c:if test="${v.count % 5 == 0}">
                                 <li class="last">
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -363,7 +339,7 @@
                         <%--suppress ELValidationInJSP --%>
                         <c:forEach var="book" items="${sessionScope.condition4}" varStatus="v">
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 != 0}">
+                            <c:if test="${v.count % 5 != 0}">
                                 <li>
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -373,7 +349,7 @@
                                 </li>
                             </c:if>
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 == 0}">
+                            <c:if test="${v.count % 5 == 0}">
                                 <li class="last">
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -390,7 +366,7 @@
                         <%--suppress ELValidationInJSP --%>
                         <c:forEach var="book" items="${sessionScope.condition5}" varStatus="v">
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 != 0}">
+                            <c:if test="${v.count % 5 != 0}">
                                 <li>
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>
@@ -400,7 +376,7 @@
                                 </li>
                             </c:if>
                             <%--suppress ELMethodSignatureInspection --%>
-                            <c:if test="${(v.index +1) % 5 == 0}">
+                            <c:if test="${v.count % 5 == 0}">
                                 <li class="last">
                                     <a href="${pageContext.request.contextPath}/book?method=query&id=${book.id}" target="_blank">
                                         <div class="imgs"><img src="${pageContext.request.contextPath}/upload/${book.img}" width="132" height="180" alt="" title=""/></div>

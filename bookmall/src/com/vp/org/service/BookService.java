@@ -3,6 +3,7 @@ package com.vp.org.service;
 import com.vp.org.pojo.BookInfo;
 
 import java.util.List;
+import java.util.Map;
 
 public interface BookService {
 
@@ -13,4 +14,6 @@ public interface BookService {
     List<BookInfo> findByDiscount();
 
     BookInfo findById(int id);
+
+    List<Map<String, Object>> findForRemark(int id);
 }

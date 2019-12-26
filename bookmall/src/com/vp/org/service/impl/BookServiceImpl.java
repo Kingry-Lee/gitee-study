@@ -5,6 +5,7 @@ import com.vp.org.pojo.BookInfo;
 import com.vp.org.service.BookService;
 
 import java.util.List;
+import java.util.Map;
 
 public class BookServiceImpl extends BookDaoImpl implements BookService {
 
@@ -27,4 +28,10 @@ public class BookServiceImpl extends BookDaoImpl implements BookService {
     public BookInfo findById(int id) {
         return queryById(id);
     }
+
+    @Override
+    public List<Map<String, Object>> findForRemark(int id) {
+        return queryRemarkById(id);
+    }
+
 }

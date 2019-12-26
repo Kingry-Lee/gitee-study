@@ -26,4 +26,10 @@ public class T {
         BookDao bookDao = new BookDaoImpl();
         System.out.println(bookDao.queryByDiscount());
     }
+
+    @Test
+    void queryRemark() {
+        BookDao bookDao = new BookDaoImpl();
+        System.out.println(bookDao.queryRemarkById(12));
+    }
 }

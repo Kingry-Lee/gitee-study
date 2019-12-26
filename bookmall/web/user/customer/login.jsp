@@ -73,5 +73,11 @@ Time: 16:59
         document.querySelector("#msg").innerHTML = "用户名密码错误！";
     </script>
 </c:if>
+
+<c:if test="${param.msg == 0}">
+    <script>
+        alert("请先登入！")
+    </script>
+</c:if>
 </body>
 </html>
