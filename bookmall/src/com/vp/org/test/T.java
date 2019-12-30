@@ -1,9 +1,14 @@
 package com.vp.org.test;
 
 import com.vp.org.dao.BookDao;
+import com.vp.org.dao.OrderDao;
 import com.vp.org.dao.impl.BookDaoImpl;
+import com.vp.org.dao.impl.OrderDaoImpl;
 import com.vp.org.pojo.BookInfo;
+import com.vp.org.pojo.Orders;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 public class T {
 
@@ -31,5 +36,15 @@ public class T {
     void queryRemark() {
         BookDao bookDao = new BookDaoImpl();
         System.out.println(bookDao.queryRemarkById(12));
+    }
+
+    @Test
+    void queryOrders() {
+        OrderDao orderDao = new OrderDaoImpl();
+        List<Orders> orders = orderDao.queryOrders(1);
+
+        for (Orders order : orders) {
+            System.out.println(order);
+        }
     }
 }

@@ -173,4 +173,27 @@ public class Orders {
     this.isbn = isbn;
   }
 
+
+  @Override
+  public String toString() {
+    return "Orders{" +
+            "id=" + id +
+            ", orderNum='" + orderNum + '\'' +
+            ", userId=" + userId +
+            ", orderName='" + orderName + '\'' +
+            ", deliverType='" + deliverType + '\'' +
+            ", createTime='" + createTime + '\'' +
+            ", status='" + status + '\'' +
+            ", price=" + price +
+            ", payNum='" + payNum + '\'' +
+            ", goodsCharge='" + goodsCharge + '\'' +
+            ", count=" + count +
+            ", phone='" + phone + '\'' +
+            ", orderStatus='" + orderStatus + '\'' +
+            ", userName='" + userName + '\'' +
+            ", goodsName='" + goodsName + '\'' +
+            ", author='" + author + '\'' +
+            ", isbn='" + isbn + '\'' +
+            '}';
+  }
 }

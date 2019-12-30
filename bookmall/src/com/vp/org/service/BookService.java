@@ -16,4 +16,8 @@ public interface BookService {
     BookInfo findById(int id);
 
     List<Map<String, Object>> findForRemark(int id);
+
+    BookInfo findByName(String name);
+
+    int collectBook(int bookId, int userId);
 }

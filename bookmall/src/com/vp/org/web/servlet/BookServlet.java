@@ -1,9 +1,12 @@
 package com.vp.org.web.servlet;
 
 import com.vp.org.pojo.BookInfo;
-import com.vp.org.pojo.UserInfo;
+import com.vp.org.pojo.Orders;
 import com.vp.org.service.BookService;
+import com.vp.org.service.OrderService;
 import com.vp.org.service.impl.BookServiceImpl;
+import com.vp.org.service.impl.OrderServiceImpl;
+import com.vp.org.util.UUIDUtil;
 import com.vp.org.web.base.BaseServlet;
 
 import javax.servlet.annotation.WebServlet;
@@ -22,6 +25,8 @@ public class BookServlet extends BaseServlet {
 
     private BookService bookService = new BookServiceImpl();
 
+    private OrderService orderService = new OrderServiceImpl();
+
     @SuppressWarnings("FieldCanBeLocal")
     private Map<String, String> car;
 
@@ -30,7 +35,7 @@ public class BookServlet extends BaseServlet {
 
         BookInfo book = bookService.findById(id);
 
-        String str = req.getContextPath() + "user/customer/";
+        String str = req.getContextPath() + "user/";
 
         if (book != null) {
             // 如果书查到了 就查它的所有评论
@@ -40,6 +45,24 @@ public class BookServlet extends BaseServlet {
             return "r:" + str + "details.jsp";
         } else {
             return "r:" + str + "index.jsp";
+        }
+    }
+
+    public String name(HttpServletRequest req, HttpServletResponse resp) {
+        String search = req.getParameter("search");
+
+        BookInfo book = bookService.findByName(search);
+
+        String str = req.getContextPath() + "user/";
+
+        if (book != null) {
+            // 如果书查到了 就查它的所有评论
+            req.getSession().setAttribute("remarks", bookService.findForRemark(book.getId()));
+            req.getSession().setAttribute("book", book);
+
+            return "r:" + str + "details.jsp";
+        } else {
+            return "r:" + str + "index.jsp?search=0";
         }
     }
 
@@ -56,10 +79,53 @@ public class BookServlet extends BaseServlet {
 
         cart.add(car);
 
-        String str = req.getContextPath() + "user/customer/";
+        String str = req.getContextPath() + "user/";
 
         req.getSession().setAttribute("cart", cart);
 
         return "r:" + str + "details.jsp?ok=1";
+    }
+
+    public String balance(HttpServletRequest req, HttpServletResponse resp) {
+
+        String[] seles = req.getParameter("seles").split("-");
+
+        Orders orders;
+
+        boolean is = false;
+
+        for (String sele : seles) {
+            if (!"".equals(sele)) {
+                orders = new Orders();
+                car = cart.get(Integer.parseInt(sele));
+                orders.setOrderNum(UUIDUtil.getUUID());
+                orders.setUserId(Integer.parseInt(car.get("userId")));
+                orders.setOrderName("此订单非彼订单");
+                orders.setGoodsName(car.get("bookName"));
+                orders.setStatus("0");
+                orders.setPhone("17683706521");
+                orders.setCount(Integer.parseInt(car.get("bookCount")));
+                orders.setPrice(Double.parseDouble(car.get("bookPrice")));
+
+                is = orderService.addOrders(orders) > 0;
+            }
+        }
+
+        String str = req.getContextPath() + "user/";
+
+        if (is)
+        return "r:" + str + "buy.jsp?ok=1";
+        else return "r:" + str + "buy.jsp?ok=0";
+    }
+
+    public String collect(HttpServletRequest req, HttpServletResponse resp) {
+        int booKId = Integer.parseInt(req.getParameter("bookId"));
+        int userId = Integer.parseInt(req.getParameter("userId"));
+
+        bookService.collectBook(booKId, userId);
+
+        String str = req.getContextPath() + "user/";
+
+        return "r:" + str + "buy.jsp?collect=1";
     }
 }

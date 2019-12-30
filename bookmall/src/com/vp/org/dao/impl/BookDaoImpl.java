@@ -4,6 +4,7 @@ import com.vp.org.constant.BookSql;
 import com.vp.org.dao.BookDao;
 import com.vp.org.pojo.BookInfo;
 import com.vp.org.util.JdbcUtil;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 
 import java.util.List;
@@ -37,4 +38,17 @@ public class BookDaoImpl extends JdbcUtil implements BookDao, BookSql {
         return template.queryForList(QUERY_REMARK_BY_ID, id);
     }
 
+    @Override
+    public BookInfo queryByName(String name) {
+        try {
+            return template.queryForObject(QUERY_BY_NAME, new BeanPropertyRowMapper<>(BookInfo.class), name);
+        } catch (DataAccessException e) {
+            return null;
+        }
+    }
+
+    @Override
+    public int collectBook(int bookId, int userId) {
+        return template.update(COLLECT_BOOK, bookId, userId);
+    }
 }

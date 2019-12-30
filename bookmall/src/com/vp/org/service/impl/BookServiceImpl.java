@@ -34,4 +34,8 @@ public class BookServiceImpl extends BookDaoImpl implements BookService {
         return queryRemarkById(id);
     }
 
+    @Override
+    public BookInfo findByName(String name) {
+        return queryByName(name + "%");
+    }
 }

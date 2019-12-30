@@ -8,8 +8,8 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.net.http.HttpRequest;
 
-@WebFilter(filterName = "filter", urlPatterns = {"/user/customer/index.jsp",
-        "/user/customer/details.jsp", "/user/customer/buy.jsp"})
+@WebFilter(filterName = "filter", urlPatterns = {"/user/index.jsp",
+        "/user/details.jsp", "/user/buy.jsp", "/user/center/*"})
 public class SessionFilter implements Filter {
 
     public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain) throws ServletException, IOException {
@@ -18,7 +18,7 @@ public class SessionFilter implements Filter {
 
         if (request.getSession().getAttribute("user") != null)
             chain.doFilter(req, resp);
-        else response.sendRedirect("/user/customer/login.jsp?msg=0");
+        else response.sendRedirect("/user/login.jsp?msg=0");
     }
 
 }

@@ -22,4 +22,9 @@ public interface BookDao {
     // 用过id查询此书所有评论
     List<Map<String, Object>> queryRemarkById(int id);
 
+    // 通过书名模糊查询单个书
+    BookInfo queryByName(String name);
+
+    // 收藏此书
+    int collectBook(int bookId, int userId);
 }

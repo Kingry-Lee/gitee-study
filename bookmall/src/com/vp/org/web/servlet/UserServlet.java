@@ -49,7 +49,7 @@ public class UserServlet extends BaseServlet {
             e.printStackTrace();
         }
 
-        str = req.getRequestURI() +"/customer/";
+        str = req.getRequestURI() +"/";
     }
 
     // 用户登入
