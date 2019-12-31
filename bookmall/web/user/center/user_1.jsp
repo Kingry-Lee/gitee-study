@@ -11,8 +11,8 @@
 <html>
 <head>
     <title>我的订单</title>
-    <link type="text/css" rel="stylesheet" href="../../assets/css/style.css" />
-    <script type="text/javascript" src="../../assets/js/jquery.min.js"></script>
+    <link type="text/css" rel="stylesheet" href="../css/style.css" />
+    <script type="text/javascript" src="../js/jquery.min.js"></script>
 
 </head>
 <body>

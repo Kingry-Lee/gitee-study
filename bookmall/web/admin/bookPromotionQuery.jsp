@@ -49,7 +49,7 @@
 								<td>${promotion.name}</td>
 								<td>${promotion.price}</td>
 								<td>${promotion.discountPrice}</td>
-								<td><img src="${promotion.img}" width="25px" height="25px"/></td>
+								<td><img src="../upload/${promotion.img}" width="25px" height="25px"/></td>
 								<td>${promotion.discount}</td>
 								<td>${promotion.status}</td>
 								<td>${promotion.type}</td>

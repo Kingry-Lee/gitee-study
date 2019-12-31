@@ -1,5 +1,8 @@
 package com.vp.org.web.servlet;
 
+import com.vp.org.dao.BookInfoDao;
+import com.vp.org.dao.impl.BookInfoDaoImpl;
+import com.vp.org.pojo.AdminInfo;
 import com.vp.org.pojo.BookInfo;
 import com.vp.org.pojo.Orders;
 import com.vp.org.service.BookService;
@@ -8,10 +11,14 @@ import com.vp.org.service.impl.BookServiceImpl;
 import com.vp.org.service.impl.OrderServiceImpl;
 import com.vp.org.util.UUIDUtil;
 import com.vp.org.web.base.BaseServlet;
+import org.apache.commons.beanutils.BeanUtils;
 
+import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +33,11 @@ public class BookServlet extends BaseServlet {
     private BookService bookService = new BookServiceImpl();
 
     private OrderService orderService = new OrderServiceImpl();
+
+    // 郭淑华 写
+    private BookInfo bookInfo = null;
+    private BookInfoDao bookInfoDao = null;
+    private AdminInfo adminInfo = null;
 
     @SuppressWarnings("FieldCanBeLocal")
     private Map<String, String> car;
@@ -127,5 +139,197 @@ public class BookServlet extends BaseServlet {
         String str = req.getContextPath() + "user/";
 
         return "r:" + str + "buy.jsp?collect=1";
+    }
+
+    // 郭淑华 写
+    public void addBookInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        bookInfo = new BookInfo();
+        bookInfoDao = new BookInfoDaoImpl();
+        adminInfo = new AdminInfo();
+
+        // 用BeanUtils封装
+        try {
+            BeanUtils.populate(bookInfo, map);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            e.printStackTrace();
+        }
+        adminInfo.setAdmin("admin");
+        if (bookInfoDao.adminAddBook(bookInfo,adminInfo) > 0) {
+            // 添加成功
+            request.setAttribute("addBook",1);
+            request.getRequestDispatcher("/admin/bookAdd.jsp").forward(request,response);
+            // 地址重定向
+            //response.sendRedirect("/admin/bookAdd.jsp");
+
+        } else {
+            // 添加失败
+            response.sendRedirect("/admin/error.jsp");
+        }
+    }
+
+    public void deleteBookInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        bookInfo = new BookInfo();
+        bookInfoDao = new BookInfoDaoImpl();
+        adminInfo = new AdminInfo();
+
+        String id = request.getParameter("id");
+        String admin = request.getParameter("admin");
+
+        bookInfo.setId(Integer.parseInt(id));
+        adminInfo.setAdmin(admin);
+
+        if (bookInfoDao.adminDeleteBook(bookInfo,adminInfo) > 0) {
+            // 删除成功
+            // 地址重定向http://localhost:8080//book?method=findByPage&pageIndex=1
+            //response.sendRedirect("http://localhost:8080/admin/queryBook.jsp");
+            response.sendRedirect("http://localhost:8080/book?method=findByPage&pageIndex=1");
+        } else {
+            // 删除失败
+            response.sendRedirect("/admin/error.jsp");
+        }
+    }
+
+    public void updateBookInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        bookInfo = new BookInfo();
+        bookInfoDao = new BookInfoDaoImpl();
+        adminInfo = new AdminInfo();
+
+        // 用BeanUtils封装
+        try {
+            BeanUtils.populate(bookInfo, map);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            e.printStackTrace();
+        }
+
+
+        if (bookInfoDao.adminUpdateBook(bookInfo) > 0) {
+            // 修改成功
+
+            /*request.setAttribute("updateBook",1);
+            request.getRequestDispatcher("/admin/bookQuery.jsp").forward(request,response);*/
+            // 地址重定向
+            response.sendRedirect("/admin/bookQuery.jsp");
+
+        } else {
+            // 修改失败
+            response.sendRedirect("/admin/error.jsp");
+        }
+    }
+
+    public void findByPage(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        //接收用户点击的上一页，下一页或者是指定的页数
+        int pageIndex = Integer.parseInt(request.getParameter("pageIndex"));
+
+        bookInfoDao = new BookInfoDaoImpl();
+
+        // 分页查询（默认第一页）
+        request.getSession().setAttribute("bookInfos",bookInfoDao.adminBookPagingQuery(pageIndex,7));
+
+        // 总页数
+        request.getSession().setAttribute("bookPage",bookInfoDao.adminQueryBookPage());
+
+        //存储当前这一页是第几页
+        request.getSession().setAttribute("currentPage",pageIndex);
+
+        // 地址重定向
+        response.sendRedirect("admin/bookQuery.jsp");
+
+    }
+
+    public void findByPagePromotion(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        //接收用户点击的上一页，下一页或者是指定的页数
+        int pageIndex4 = Integer.parseInt(request.getParameter("pageIndex4"));
+
+        bookInfoDao = new BookInfoDaoImpl();
+
+        // 分页查询（默认第一页）
+        request.getSession().setAttribute("promotions",bookInfoDao.promotionBooks(pageIndex4));
+
+        // 总页数
+        request.getSession().setAttribute("promotionPage",bookInfoDao.promotionPage());
+
+        //存储当前这一页是第几页
+        request.getSession().setAttribute("currentPage4",pageIndex4);
+
+        // 地址重定向
+        response.sendRedirect("admin/bookPromotionQuery.jsp");
+
+    }
+
+    public void addPromotion(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        bookInfo = new BookInfo();
+        bookInfoDao = new BookInfoDaoImpl();
+        adminInfo = new AdminInfo();
+
+        // 用BeanUtils封装
+        try {
+            BeanUtils.populate(bookInfo, map);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            e.printStackTrace();
+        }
+        adminInfo.setAdmin("admin");
+        if (bookInfoDao.adminAddBook(bookInfo,adminInfo) > 0) {
+            // 添加成功
+            request.setAttribute("addBook",1);
+            request.getRequestDispatcher("/admin/bookPromotionAdd.jsp").forward(request,response);
+            // 地址重定向
+            //response.sendRedirect("/admin/bookAdd.jsp");
+
+        } else {
+            // 添加失败
+            response.sendRedirect("/admin/error.jsp");
+        }
+    }
+
+    public void deletePromotion(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        bookInfo = new BookInfo();
+        bookInfoDao = new BookInfoDaoImpl();
+        adminInfo = new AdminInfo();
+
+        String id = request.getParameter("id");
+        String admin = request.getParameter("admin");
+
+        bookInfo.setId(Integer.parseInt(id));
+        adminInfo.setAdmin(admin);
+
+        if (bookInfoDao.adminDeleteBook(bookInfo,adminInfo) > 0) {
+            // 删除成功
+            // 地址重定向http://localhost:8080//book?method=findByPage&pageIndex=1
+            //response.sendRedirect("http://localhost:8080/admin/queryBook.jsp");
+            response.sendRedirect("http://localhost:8080/book?method=findByPagePromotion&pageIndex4=1");
+        } else {
+            // 删除失败
+            response.sendRedirect("/admin/error.jsp");
+        }
+    }
+
+    public void updatePromotion(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        bookInfo = new BookInfo();
+        bookInfoDao = new BookInfoDaoImpl();
+        adminInfo = new AdminInfo();
+
+        // 用BeanUtils封装
+        try {
+            BeanUtils.populate(bookInfo, map);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            e.printStackTrace();
+        }
+
+        if (bookInfoDao.adminUpdateBook(bookInfo) > 0) {
+            // 修改成功
+
+            request.setAttribute("updateBook",1);
+            request.getRequestDispatcher("/admin/bookPromotionQuery.jsp").forward(request,response);
+
+        } else {
+            // 修改失败
+            response.sendRedirect("/admin/error.jsp");
+        }
     }
 }

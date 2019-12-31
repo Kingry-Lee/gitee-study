@@ -4,7 +4,7 @@ public class IntegralExchange {
 
   private int id;
   private String integral;
-  private String userId;
+  private String admin;
   private String goodsName;
   private String goodsType;
 
@@ -27,12 +27,12 @@ public class IntegralExchange {
   }
 
 
-  public String getUserId() {
-    return userId;
+  public String getAdmin() {
+    return admin;
   }
 
-  public void setUserId(String userId) {
-    this.userId = userId;
+  public void setAdmin(String admin) {
+    this.admin = admin;
   }
 
 

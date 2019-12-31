@@ -49,7 +49,7 @@
 								<td>${bookInfo.name}</td>
 								<td>${bookInfo.price}</td>
 								<td>${bookInfo.discountPrice}</td>
-								<td><img src="${bookInfo.img}" width="25px" height="25px"/></td>
+								<td><img src="../upload/${bookInfo.img}" width="25px" height="25px"/></td>
 								<td>${bookInfo.discount}</td>
 								<td>${bookInfo.status}</td>
 								<td>${bookInfo.type}</td>

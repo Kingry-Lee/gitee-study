@@ -102,7 +102,7 @@ public interface Sql {
 
     // 后台分页查询
     // String REMARK_QUERY= "select id,r.user_id,book_id,book_name,content,nickname,password,phone,qq,username,province,city,district,address,type,school,grade,classname,postcode,picture,email from remark r,user_info u  WHERE r.user_id = u.user_id  ORDER BY id desc LIMIT ?,6";
-    String REMARK_QUERY = "select u.username,u.phone,r.* from user_info u,remark r limit ?, 6";
+    String REMARK_QUERY = "select u.username,u.phone,r.* from user_info u,remark r where u.user_id = r.user_id limit ?, 6";
 
 
 

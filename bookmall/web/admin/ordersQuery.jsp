@@ -51,7 +51,7 @@
 								<td>${orders["count"]}</td>
 								<td>${orders["phone"]}</td>
 								<td>${orders["user_name"]}</td>
-								<td>${orders["book_name"]}</td>
+								<td>${orders["goods_name"]}</td>
                                 <td>
                                 <img class="operation delban" src="img/delete.png" onclick="dj(${orders["id"]})">
 

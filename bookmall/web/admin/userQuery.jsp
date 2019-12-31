@@ -62,7 +62,7 @@
 								<td>${user.email}</td>
 								<td>${user.introduce}</td>
 								<td>${user.gender}</td>
-								<td><img src="${user.picture}" width="25px" height="25px"/></td>
+								<td><img src="../upload/${user.picture}" width="25px" height="25px"/></td>
 								<%--&PR=${user.productNum}&NA=${user.name}&PR=${user.price}&DI=${user.discountPrice}&IM=${user.img}&${user.discount}&${user.status}&${user.type}&${user.fitGrade}&${user.author}&${user.publishHouse}&${user.publishDate}&${user.integral}&${user.uploadTime}--%>
 								<td>
 									<%--<a href="${pageContext.request.contextPath}/book?method=deleteuser&?id=${user.id}&admin=admin}">--%>

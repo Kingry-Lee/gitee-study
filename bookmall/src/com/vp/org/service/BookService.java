@@ -19,5 +19,6 @@ public interface BookService {
 
     BookInfo findByName(String name);
 
+    @SuppressWarnings("UnusedReturnValue")
     int collectBook(int bookId, int userId);
 }
