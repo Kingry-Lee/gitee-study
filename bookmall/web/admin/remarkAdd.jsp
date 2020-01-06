@@ -28,9 +28,9 @@
 					<form action="${pageContext.request.contextPath}/remark?method=addRemark" method="post">
 						<div class="cfD">
 							<input class="userinput" type="text" name="userId" placeholder="输入评论的用户id" />&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;
-							<input class="userinput" type="text" name="bookId" placeholder="输入书的id" />&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;
-							<input class="userinput" type="text" name="bookName" placeholder="输入书名" />&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;
+							<input class="userinput" type="text" name="bookId" placeholder="输入书的id" />&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;
 							<input class="userinput" type="text" name="content" placeholder="输入评论内容" />
+							<input class="userinput" type="text" name="rank" placeholder="输入评论星级" />
 							<input class="userbtn" type="submit" value="添加"/>
 						</div>
 					</form>

@@ -30,7 +30,7 @@
 							<td width="466px" class="tdColor">用户id</td>
 							<td width="435px" class="tdColor">书的id</td>
 							<td width="400px" class="tdColor">评论内容</td>
-							<td width="630px" class="tdColor">书名</td>
+							<td width="630px" class="tdColor">等级</td>
 							<td width="130px" class="tdColor">操作</td>
 						</tr>
 						<c:forEach var="remark" items="${sessionScope.remarks}" varStatus="v">
@@ -40,7 +40,7 @@
 								<td>${remark["user_id"]}</td>
 								<td>${remark["book_id"]}</td>
 								<td>${remark["content"]}</td>
-								<td>${remark["book_name"]}</td>
+								<td>${remark["rank"]}</td>
 								<%--&PR=${remark.productNum}&NA=${remark.name}&PR=${remark.price}&DI=${remark.discountPrice}&IM=${remark.img}&${remark.discount}&${remark.status}&${remark.type}&${remark.fitGrade}&${remark.author}&${remark.publishHouse}&${remark.publishDate}&${remark.integral}&${remark.uploadTime}--%>
 								<td>
 									<%--<a href="${pageContext.request.contextPath}/book?method=deleteremark&?id=${remark.id}&admin=admin}">--%>

@@ -92,10 +92,11 @@ public interface Sql {
 
 
     //添加评论
-    String REMARK_ADD = "insert into remark values (default,?,?,?,?)";
+    String REMARK_ADD = "insert into remark values (default,?,?,?,default,default,?)";
 
     //删除评论
     String REMARK_DELETE = "delete from remark where id = ? and user_id = ?";
+    String DELETE = "DELETE remark WHERE ID = ?";
 
     // 总评论数
     String REMARK_COUNT ="select count('id') count from remark;";
@@ -104,6 +105,8 @@ public interface Sql {
     // String REMARK_QUERY= "select id,r.user_id,book_id,book_name,content,nickname,password,phone,qq,username,province,city,district,address,type,school,grade,classname,postcode,picture,email from remark r,user_info u  WHERE r.user_id = u.user_id  ORDER BY id desc LIMIT ?,6";
     String REMARK_QUERY = "select u.username,u.phone,r.* from user_info u,remark r where u.user_id = r.user_id limit ?, 6";
 
+    // 查询所有评论
+    String ALL_REMARK = "SELECT * FROM REMARK WHERE USER_ID = ?";
 
 
     // 后台订单总数

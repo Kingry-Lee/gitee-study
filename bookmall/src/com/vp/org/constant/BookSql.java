@@ -25,4 +25,10 @@ public interface BookSql {
 
     // 收藏此书
     String COLLECT_BOOK = "INSERT INTO COLLECT (BOOK_ID, USER_ID) VALUES (?, ?)";
+
+    // 查询所有收藏
+    String QUERY_COLLECT = "SELECT ID, BOOK_ID FROM COLLECT WHERE USER_ID = ?";
+
+    // 删除收藏通过id
+    String DELETE = "DELETE FROM COLLECT WHERE ID = ?";
 }

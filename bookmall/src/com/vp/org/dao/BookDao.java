@@ -1,6 +1,7 @@
 package com.vp.org.dao;
 
 import com.vp.org.pojo.BookInfo;
+import com.vp.org.pojo.Collect;
 
 import java.util.List;
 import java.util.Map;
@@ -27,4 +28,10 @@ public interface BookDao {
 
     // 收藏此书
     int collectBook(int bookId, int userId);
+
+    // 查询所有收藏
+    List<Collect> queryAll(int id);
+
+    // 通过收藏id删除
+    int delete(int id);
 }

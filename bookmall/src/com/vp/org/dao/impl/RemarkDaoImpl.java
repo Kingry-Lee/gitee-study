@@ -6,6 +6,7 @@ import com.vp.org.pojo.BookInfo;
 import com.vp.org.pojo.Remark;
 import com.vp.org.pojo.UserInfo;
 import com.vp.org.util.JdbcUtil;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 
 import java.util.List;
 import java.util.Map;
@@ -17,7 +18,7 @@ public class RemarkDaoImpl extends JdbcUtil implements Sql, RemarkDao {
     @Override
     public int addRemark(UserInfo userInfo, BookInfo bookInfo, Remark remark) {
         return template.update(REMARK_ADD,userInfo.getUserId(),bookInfo.getId(),
-                remark.getContent(),bookInfo.getName());
+                remark.getContent(),remark.getRank());
     }
 
     // 删除评论
@@ -50,5 +51,15 @@ public class RemarkDaoImpl extends JdbcUtil implements Sql, RemarkDao {
 
 //        return template.queryForList(REMARK_QUERY, adminInfo.getAdmin(), (page - 1) * 6);
         return template.queryForList(REMARK_QUERY,(page - 1)*6);
+    }
+
+    @Override
+    public List<Remark> queryAll(int id) {
+        return template.query(ALL_REMARK, new BeanPropertyRowMapper<>(Remark.class), id);
+    }
+
+    @Override
+    public int delete(int id) {
+        return template.update(DELETE, id);
     }
 }

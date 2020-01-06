@@ -69,6 +69,7 @@
                     <a href="login.jsp">请登陆</a>
                 </c:if>
                 <a href="register.jsp" target="_blank">免费注册</a>
+                <a href="${pageContext.request.contextPath}/user?method=exit">退出登入</a>
             </div>
             <div class="header_1_r">
                 <ul>

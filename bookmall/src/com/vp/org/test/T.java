@@ -8,6 +8,8 @@ import com.vp.org.pojo.BookInfo;
 import com.vp.org.pojo.Orders;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 public class T {
@@ -45,6 +47,18 @@ public class T {
 
         for (Orders order : orders) {
             System.out.println(order);
+        }
+    }
+
+    @Test
+    void file() {
+        File file = new File("/upload/picture/123.jpg");
+
+        try {
+            //noinspection ResultOfMethodCallIgnored
+            file.createNewFile();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 }

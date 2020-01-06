@@ -2,9 +2,7 @@ package com.vp.org.web.servlet;
 
 import com.vp.org.dao.BookInfoDao;
 import com.vp.org.dao.impl.BookInfoDaoImpl;
-import com.vp.org.pojo.AdminInfo;
-import com.vp.org.pojo.BookInfo;
-import com.vp.org.pojo.Orders;
+import com.vp.org.pojo.*;
 import com.vp.org.service.BookService;
 import com.vp.org.service.OrderService;
 import com.vp.org.service.impl.BookServiceImpl;
@@ -19,12 +17,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-@SuppressWarnings("unused")
+@SuppressWarnings({"unused", "RedundantThrows"})
 @WebServlet(name = "book", value = "/book")
 public class BookServlet extends BaseServlet {
 
@@ -109,7 +104,8 @@ public class BookServlet extends BaseServlet {
         for (String sele : seles) {
             if (!"".equals(sele)) {
                 orders = new Orders();
-                car = cart.get(Integer.parseInt(sele));
+                int i = Integer.parseInt(sele);
+                car = cart.get(i);
                 orders.setOrderNum(UUIDUtil.getUUID());
                 orders.setUserId(Integer.parseInt(car.get("userId")));
                 orders.setOrderName("此订单非彼订单");
@@ -122,6 +118,9 @@ public class BookServlet extends BaseServlet {
                 is = orderService.addOrders(orders) > 0;
             }
         }
+
+        // 生成订单后就清空购物车
+        cart.clear();
 
         String str = req.getContextPath() + "user/";
 
@@ -141,12 +140,41 @@ public class BookServlet extends BaseServlet {
         return "r:" + str + "buy.jsp?collect=1";
     }
 
+    public String collectQ(HttpServletRequest req, HttpServletResponse resp) {
+
+        List<BookInfo> collects = new ArrayList<>();
+        UserInfo user = (UserInfo) req.getSession().getAttribute("user");
+        int i = 0;
+
+        // 先查此用户全部收藏的书籍， 在通过书籍id查书籍详细信息
+        for (Collect collect : bookService.queryAll(user.getUserId())) {
+            collects.add(bookService.findById(Integer.parseInt(collect.getBookId())));
+            collects.get(i).setIsbn(collect.getId() + "");
+            i++;
+        }
+
+        req.getSession().setAttribute("collects", collects);
+
+        String str = req.getContextPath() + "user/center/";
+
+        return "r:" + str + "user_2.jsp?page=1";
+    }
+
+    public String collectD(HttpServletRequest req, HttpServletResponse resp) {
+
+        bookService.delete(Integer.parseInt(req.getParameter("id")));
+
+        String str = req.getContextPath() + "user/center/";
+
+        return "r:" + str + "user_2.jsp?page=1&msg=1";
+    }
+
     // 郭淑华 写
     public void addBookInfo(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+        adminInfo = new AdminInfo();
         bookInfo = new BookInfo();
         bookInfoDao = new BookInfoDaoImpl();
-        adminInfo = new AdminInfo();
 
         // 用BeanUtils封装
         try {
@@ -287,9 +315,9 @@ public class BookServlet extends BaseServlet {
 
     public void deletePromotion(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+        adminInfo = new AdminInfo();
         bookInfo = new BookInfo();
         bookInfoDao = new BookInfoDaoImpl();
-        adminInfo = new AdminInfo();
 
         String id = request.getParameter("id");
         String admin = request.getParameter("admin");

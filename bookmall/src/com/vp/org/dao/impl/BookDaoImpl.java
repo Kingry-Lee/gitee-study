@@ -3,6 +3,7 @@ package com.vp.org.dao.impl;
 import com.vp.org.constant.BookSql;
 import com.vp.org.dao.BookDao;
 import com.vp.org.pojo.BookInfo;
+import com.vp.org.pojo.Collect;
 import com.vp.org.util.JdbcUtil;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -50,5 +51,15 @@ public class BookDaoImpl extends JdbcUtil implements BookDao, BookSql {
     @Override
     public int collectBook(int bookId, int userId) {
         return template.update(COLLECT_BOOK, bookId, userId);
+    }
+
+    @Override
+    public List<Collect> queryAll(int id) {
+        return template.query(QUERY_COLLECT, new BeanPropertyRowMapper<>(Collect.class), id);
+    }
+
+    @Override
+    public int delete(int id) {
+        return template.update(DELETE, id);
     }
 }

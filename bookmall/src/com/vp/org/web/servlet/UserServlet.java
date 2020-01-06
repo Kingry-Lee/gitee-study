@@ -19,6 +19,7 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 
+@SuppressWarnings("RedundantThrows")
 @WebServlet(name = "user", value = "/user")
 public class UserServlet extends BaseServlet {
 
@@ -166,5 +167,11 @@ public class UserServlet extends BaseServlet {
         // 地址重定向
         response.sendRedirect("admin/userQuery.jsp");
 
+    }
+
+    public void exit(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.getSession().invalidate();
+
+        response.sendRedirect("/user/login.jsp");
     }
 }

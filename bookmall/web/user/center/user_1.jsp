@@ -16,13 +16,23 @@
 
 </head>
 <body>
+<script>
 
+    function pl(id) {
+       var p = prompt("请输入评论类容和星级 (0~5)，以空格分开~");
+       var l = p.substring(0, p.length -2)
+       var x = p.substring(p.length -1);
+
+       location.href = "${pageContext.request.contextPath}/remark?method=add&userId=${sessionScope.user.userId}&content="+l+"&rank="+x+"&bookId="+id;
+    }
+
+</script>
 <div class="user_top">
     <div class="user_c">
         <div class="user_top_l">
             <a href="../index.jsp" target="_blank">回到首页</a>
             欢迎您，${sessionScope.user.nickname}  &nbsp;&nbsp;&nbsp;
-            <a href="" target="_blank">退出</a>
+            <a href="${pageContext.request.contextPath}/user?method=exit" target="_blank">退出</a>
         </div>
         <div class="user_top_r">
             <ul>
@@ -50,7 +60,7 @@
         <dl>
             <dt>我的交易</dt>
             <dd  class="active"><a href="">我的订单</a></dd>
-            <dd><a href="user_2.jsp">我的收藏</a></dd>
+            <dd><a href="${pageContext.request.contextPath}/book?method=collectQ">我的收藏</a></dd>
             <dd><a href="">我的账单</a></dd>
             <dd><a href="">我的购物车</a></dd>
             <dd><a href="">已经购买的商品</a></dd>
@@ -65,11 +75,11 @@
             <dd><a href="">我的积分</a></dd>
             <dd><a href="">我的消息</a></dd>
             <dd><a href="">我的收获地址</a></dd>
-            <dd><a href="">个人档案</a></dd>
+            <dd><a href="user_11.jsp">个人档案</a></dd>
         </dl>
         <dl>
             <dt>社区中心</dt>
-            <dd><a href="">我的评论</a></dd>
+            <dd><a href="${pageContext.request.contextPath}/remark?method=queryAll">我的评论</a></dd>
             <dd><a href="">兑换专区</a></dd>
         </dl>
     </div>
@@ -106,8 +116,11 @@
                                 <input type="hidden" name="dd_book" class="dd_book"/>
                             </td>
                             <td width="163">
-                                <div class="dd_img"><a href="" target="_blank"><img src="../../../upload/${sessionScope.books[v.index].img}" width="132" height="121" /></a></div>
-                                <div class="dd_bookname"><a href="" target="_blank">${sessionScope.books[v.index].name}</a></div>
+                                <div class="dd_img"><a href="${pageContext.request.contextPath}/book?method=query&id=${sessionScope.books[v.index].id}" target="_blank">
+                                    <img src="../../upload/${sessionScope.books[v.index].img}" width="132" height="121" /></a></div>
+                                <div class="dd_bookname">
+                                    <a href="${pageContext.request.contextPath}/book?method=query&id=${sessionScope.books[v.index].id}" target="_blank">${sessionScope.books[v.index].name}</a>
+                                </div>
                             </td>
                             <td>${o.createTime}</td>
                             <td>${o.count}</td>
@@ -121,9 +134,8 @@
                             </c:if>
 
                             <td>
-                                <div class="user_ck"><a href="" target="_blank">查看</a></div>
-                                <div class="user_pj"><a href="" target="_blank">评价</a></div>
-                                <div class="user_sc"><a href="" target="_blank">删除</a></div>
+                                <div class="user_pj"><a href="javascript:void(0)" onclick="pl(${sessionScope.books[v.index].id})">评价</a></div>
+                                <div class="user_sc"><a href="${pageContext.request.contextPath}/order?method=delete&id=${o.id}">删除</a></div>
                             </td>
                         </tr>
                     </c:if>
@@ -177,5 +189,20 @@
         网络文化经营许可证鄂网文[2015]0278-060号  Copyright © 2015-2018  版权所有
     </div>
 </div>
+<c:if test="${param.msg == 1}">
+    <script>
+        alert("删除成功！")
+    </script>
+</c:if>
+<c:if test="${param.pl == 1}">
+    <script>
+        alert("添加成功！")
+    </script>
+</c:if>
+<c:if test="${param.pl == 0}">
+    <script>
+        alert("添加失败！")
+    </script>
+</c:if>
 </body>
 </html>

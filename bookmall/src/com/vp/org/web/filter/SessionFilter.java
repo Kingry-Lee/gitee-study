@@ -2,11 +2,9 @@ package com.vp.org.web.filter;
 
 import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
-import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.net.http.HttpRequest;
 
 @WebFilter(filterName = "filter", urlPatterns = {"/user/index.jsp",
         "/user/details.jsp", "/user/buy.jsp", "/user/center/*"})

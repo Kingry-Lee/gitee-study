@@ -1,7 +1,6 @@
 package com.vp.org.test;
 
 import com.vp.org.dao.impl.RemarkDaoImpl;
-import com.vp.org.pojo.AdminInfo;
 import com.vp.org.pojo.BookInfo;
 import com.vp.org.pojo.Remark;
 import com.vp.org.pojo.UserInfo;

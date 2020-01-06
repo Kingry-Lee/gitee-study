@@ -21,7 +21,11 @@ public class UserDaoImpl extends JdbcUtil implements UserDao, UserSql {
 
     @Override
     public int update(UserInfo info) {
-        return 0;
+        return template.update(UPDATE_USER, info.getType(), info.getUsername(),
+                info.getGender(), info.getEmail(), info.getQq(),
+                info.getSchool(), info.getClassname(), info.getBirthday(),
+                info.getHobby(), info.getIntroduce(), info.getPicture(),
+                info.getUserId());
     }
 
     @Override

@@ -25,4 +25,9 @@ public interface RemarkDao {
     //后台分页查询评论
     List<Map<String, Object>> queryPageRemark(int page);
 
+    // 查询全部评论
+    List<Remark> queryAll(int id);
+
+    // 通过id删除
+    int delete(int id);
 }
